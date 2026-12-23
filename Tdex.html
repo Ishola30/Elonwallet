@@ -3,914 +3,717 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090a0c">
-<title>Elon Wallet | Account</title>
+<meta name="theme-color" content="#08090b">
+<title>Elon Wallet | Dashboard</title>
+
+<!-- Bootstrap 5.3 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#090a0c;
-  --panel:#151619;
-  --border:#303034;
-  --gold:#e8b548;
-  --text:#f7f7f8;
-  --muted:#a6a6ad;
-  --green:#36d6a0;
-  --red:#ff7272;
+  --bg:#08090b;--panel:#131418;--panel-2:#0f1013;--border:#222329;
+  --gold:#e8b548;--gold-soft:#f4cc70;--text:#f7f7f8;--muted:#9b9ba4;
+  --green:#36d6a0;--red:#ff7272;--radius:16px;
+  --shadow:0 14px 38px rgba(0,0,0,.42);
 }
-
-*{box-sizing:border-box;margin:0;padding:0}
-
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   background:var(--bg);
+  background-image:
+    radial-gradient(900px 600px at 12% -10%,rgba(232,181,72,.09),transparent 60%),
+    radial-gradient(700px 500px at 92% 100%,rgba(54,214,160,.035),transparent 60%);
+  background-attachment:fixed;background-repeat:no-repeat;
   color:var(--text);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  min-height:100vh;-webkit-font-smoothing:antialiased;
 }
+.app{max-width:1240px;margin:0 auto;padding:22px 18px 48px}
+::selection{background:rgba(232,181,72,.28)}
 
-button,input,select{font:inherit}
-button{cursor:pointer}
-
-input,select{
-  width:100%;
-  padding:14px;
-  background:#0d0e10;
-  color:white;
-  border:1px solid #393a40;
-  border-radius:9px;
-  outline:none;
+/* ===== NAVBAR ===== */
+.wallet-nav{
+  background:rgba(15,16,19,.82);backdrop-filter:blur(14px);
+  border:1px solid var(--border);border-radius:16px;
+  padding:12px 18px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;
 }
-
-input:focus,select:focus{
-  border-color:var(--gold);
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible{
-  outline:2px solid var(--gold);
-  outline-offset:2px;
-}
-
-label{
-  display:block;
-  margin-bottom:8px;
-  font-size:13px;
-  color:#dedee2;
-}
-
-.field{margin-bottom:18px}
-
-.primary,.secondary{
-  width:100%;
-  padding:14px;
-  border-radius:9px;
-  margin-top:8px;
-  font-weight:bold;
-}
-
-.primary{
-  background:var(--gold);
-  color:#17130b;
-  border:0;
-}
-
-.primary:hover{background:#f4cc70}
-
-.secondary{
-  background:transparent;
-  color:var(--text);
-  border:1px solid var(--border);
-}
-
-/* LOGIN PAGE */
-
-#loginPage{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:
-    radial-gradient(ellipse at top,#302515 0%,transparent 60%),
-    var(--bg);
-}
-
-.login-card{
-  width:100%;
-  max-width:410px;
-  background:var(--panel);
-  border:1px solid #544323;
-  border-radius:18px;
-  padding:32px;
-  box-shadow:0 20px 70px #0008;
-}
-
-.logo{
-  text-align:center;
-  color:var(--gold);
-  font-size:28px;
-  font-weight:bold;
-  margin-bottom:28px;
-}
-
-.logo span{
-  display:block;
-  font-size:43px;
-  margin-bottom:8px;
-}
-
-.login-card h1{
-  text-align:center;
-  font-size:25px;
-  margin-bottom:10px;
-}
-
-.login-intro{
-  text-align:center;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.6;
-  margin-bottom:28px;
-}
-
-.error{
-  color:var(--red);
-  font-size:13px;
-  margin:10px 0;
-  min-height:17px;
-}
-
-.login-footer{
-  color:#777;
-  text-align:center;
-  font-size:11px;
-  margin-top:25px;
-  line-height:1.7;
-}
-
-/* APPLICATION LAYOUT */
-
-#walletPage{display:none}
-
-.layout{
-  display:flex;
-  min-height:100vh;
-}
-
-.sidebar{
-  width:225px;
-  flex-shrink:0;
-  background:#111214;
-  border-right:1px solid #25262a;
-  padding:25px 15px;
-  display:flex;
-  flex-direction:column;
-}
-
 .brand{
-  text-align:center;
-  color:var(--gold);
-  font-size:23px;
-  font-weight:bold;
-  padding:12px 0 38px;
+  display:flex;align-items:center;gap:10px;color:var(--gold);
+  font-weight:800;font-size:18px;letter-spacing:.3px;
+}
+.brand i{font-size:22px;filter:drop-shadow(0 0 10px rgba(232,181,72,.45))}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;color:#c9b786;
+  background:rgba(232,181,72,.07);border:1px solid rgba(232,181,72,.22);
+  border-radius:999px;padding:7px 13px;white-space:nowrap;
+}
+.nav-chip i{font-size:12px}
+.nav-chip.active{color:#8fe6bb;background:rgba(54,214,160,.08);
+  border-color:rgba(54,214,160,.32)}
+
+/* ===== COUNTDOWN BANNER ===== */
+.cd-banner{
+  position:relative;overflow:hidden;margin-bottom:22px;
+  border-radius:18px;padding:1px;
+  background:linear-gradient(135deg,rgba(232,181,72,.55),rgba(232,181,72,.10) 35%,
+    rgba(232,181,72,.45) 65%,rgba(232,181,72,.10));
+  box-shadow:0 10px 36px rgba(0,0,0,.38);
+  animation:cdGlow 6s ease-in-out infinite;
+}
+@keyframes cdGlow{
+  0%,100%{box-shadow:0 10px 36px rgba(0,0,0,.38)}
+  50%{box-shadow:0 10px 46px rgba(232,181,72,.18)}
+}
+.cd-inner{
+  position:relative;z-index:1;display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:center;gap:10px 18px;
+  padding:16px 18px;border-radius:17px;
+  background:linear-gradient(135deg,#141210 0%,#0e0d0b 50%,#141210 100%);
+}
+.cd-inner::before{
+  content:"";position:absolute;inset:0;border-radius:17px;pointer-events:none;
+  background:radial-gradient(120% 200% at 0% 0%,rgba(232,181,72,.10),transparent 55%);
+}
+.cd-inner::after{
+  content:"";position:absolute;top:0;left:-100%;width:70%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(232,181,72,.07),transparent);
+  animation:cdSweep 5s ease-in-out infinite;pointer-events:none;
+}
+@keyframes cdSweep{0%{left:-100%}55%{left:100%}100%{left:100%}}
+.cd-label{
+  display:inline-flex;align-items:center;gap:7px;font-size:10.5px;
+  font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
+  color:#c9b786;white-space:nowrap;
+}
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--gold);
+  animation:pulseRing 1.8s ease-out infinite;
+}
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(232,181,72,.55)}
+  70%{box-shadow:0 0 0 8px rgba(232,181,72,0)}
+  100%{box-shadow:0 0 0 0 rgba(232,181,72,0)}
+}
+.cd-timer{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap}
+.cd-block{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:48px;padding:7px 9px;border-radius:10px;
+  background:rgba(232,181,72,.07);border:1px solid rgba(232,181,72,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.cd-num{
+  font-size:clamp(19px,3.3vw,27px);font-weight:800;line-height:1;color:var(--gold);
+  font-variant-numeric:tabular-nums;letter-spacing:.5px;
+  text-shadow:0 0 18px rgba(232,181,72,.28);
+}
+.cd-unit{font-size:8.5px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:#9a8b66;margin-top:3px}
+.cd-sep{font-size:clamp(16px,2.8vw,22px);font-weight:700;
+  color:rgba(232,181,72,.45);padding:0 2px;line-height:1;
+  transform:translateY(-4px)}
+.cd-msg{
+  font-size:11.5px;color:#b8ab8a;font-weight:500;letter-spacing:.3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+  padding:4px 12px;border-radius:999px;background:rgba(232,181,72,.05);
+  border:1px solid rgba(232,181,72,.12);
+}
+@media(max-width:720px){
+  .cd-inner{padding:12px;gap:8px 10px}
+  .cd-label{font-size:9px;flex-basis:100%;justify-content:center}
+  .cd-timer{gap:3px}
+  .cd-block{min-width:40px;padding:5px 6px;border-radius:8px}
+  .cd-num{font-size:18px}
+  .cd-unit{font-size:7.5px;margin-top:2px}
+  .cd-sep{font-size:15px;padding:0}
+  .cd-msg{flex-basis:100%;text-align:center;font-size:10px;
+    white-space:normal;line-height:1.4;padding:3px 8px}
+}
+@media(max-width:400px){
+  .cd-block{min-width:34px;padding:4px 5px}
+  .cd-num{font-size:15px}
+  .cd-sep{font-size:13px}
 }
 
-.brand span{
-  display:block;
-  font-size:35px;
-  margin-bottom:8px;
-}
-
-.nav{
-  display:grid;
-  gap:8px;
-}
-
-.nav button,.logout{
-  background:transparent;
-  border:0;
-  color:var(--muted);
-  text-align:left;
-  padding:14px;
-  border-radius:9px;
-}
-
-.nav button:hover,
-.nav button.active{
-  background:#332919;
-  color:var(--gold);
-}
-
-.logout{margin-top:auto}
-
-main{
-  flex:1;
-  min-width:0;
-  padding:30px;
-}
-
-.topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:28px;
-}
-
-.user{
-  display:flex;
-  align-items:center;
-  gap:13px;
-}
-
-.avatar{
-  width:48px;
-  height:48px;
-  border:1px solid var(--gold);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:var(--gold);
-  font-weight:bold;
-}
-
-.topbar h1{
-  font-size:21px;
-  margin-bottom:5px;
-  overflow-wrap:anywhere;
-}
-
-.subtitle{
-  color:var(--gold);
-  font-size:13px;
-}
-
-.status{
-  font-size:11px;
-  color:#91e3b2;
-  border:1px solid #31513a;
-  border-radius:25px;
-  padding:9px 11px;
-  white-space:nowrap;
-}
-
+/* ===== CARDS ===== */
 .card{
-  background:linear-gradient(135deg,#191a1d,#101113);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:22px;
+  background:linear-gradient(150deg,#17181c,#101114);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;color:var(--text);
+  transition:border-color .25s,box-shadow .25s,transform .25s;
 }
+.card:hover{border-color:rgba(232,181,72,.28);box-shadow:var(--shadow)}
 
+/* ===== BALANCE HERO ===== */
+.balance-card{
+  position:relative;overflow:hidden;padding:26px;border-color:#3d3323;
+  background:radial-gradient(120% 150% at 0% 0%,rgba(232,181,72,.17),transparent 55%),
+    linear-gradient(150deg,#1b1c20,#101114);
+  margin-bottom:18px;
+}
+.balance-card::after{
+  content:"";position:absolute;top:-40%;right:-10%;width:300px;height:300px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(232,181,72,.10),transparent 70%);
+}
 .balance-label{
-  color:var(--muted);
-  font-size:14px;
+  font-size:12px;font-weight:700;letter-spacing:.7px;
+  text-transform:uppercase;color:var(--muted);
 }
-
-.balance{
-  font-size:clamp(30px,4vw,46px);
-  color:var(--gold);
-  font-weight:bold;
-  margin:15px 0 9px;
-  overflow-wrap:anywhere;
-}
-
-.balance-note{
-  color:var(--muted);
-  font-size:12px;
-}
-
-.actions{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-  margin:20px 0;
-}
-
-.action{
-  text-align:left;
-  min-height:125px;
-  color:var(--text);
-  transition:.2s;
-}
-
-.action:hover{
-  border-color:var(--gold);
-  transform:translateY(-2px);
-}
-
-.action-icon{
-  font-size:25px;
-  color:var(--gold);
-  margin-bottom:15px;
-}
-
-.action strong{
-  display:block;
-  margin-bottom:8px;
-}
-
-.action small{
-  color:var(--muted);
-  line-height:1.5;
-}
-
-.section-title{
-  font-size:18px;
-  margin-bottom:14px;
-}
-
-.transaction{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:14px 0;
-  border-bottom:1px solid #292a2e;
-}
-
-.transaction:last-child{border-bottom:0}
-
-.transaction small{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:5px;
-  overflow-wrap:anywhere;
-}
-
-.badge{
-  font-size:11px;
-  color:var(--gold);
-  border:1px solid #594522;
-  border-radius:20px;
-  padding:6px 9px;
+.pill{
+  display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;
+  padding:5px 11px;border-radius:999px;color:#8fe6bb;
+  background:rgba(54,214,160,.08);border:1px solid rgba(54,214,160,.32);
   white-space:nowrap;
 }
-
-.view{display:none}
-.view.active{display:block}
-
-.form-card{
-  max-width:620px;
-  margin:auto;
+.balance{
+  font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:-1.2px;
+  line-height:1.05;color:var(--gold);margin:14px 0 8px;
+  overflow-wrap:anywhere;text-shadow:0 0 32px rgba(232,181,72,.20);
 }
+.balance-note{color:var(--muted);font-size:12px}
 
-.form-card h2{
-  font-size:24px;
+/* ===== MINI STATS ===== */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px;margin-top:20px;
+}
+.stat-box{
+  background:rgba(255,255,255,.025);border:1px solid var(--border);
+  border-radius:12px;padding:14px 16px;transition:.2s;
+}
+.stat-box:hover{border-color:rgba(232,181,72,.30);background:rgba(232,181,72,.03)}
+.stat-box .stat-ico{
+  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(232,181,72,.10);color:var(--gold);font-size:15px;
   margin-bottom:10px;
 }
+.stat-box small{
+  display:block;font-size:10px;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:4px;
+}
+.stat-box strong{font-size:17px;font-weight:800;color:#f0f0f3;
+  font-variant-numeric:tabular-nums}
+.stat-box strong.up{color:var(--green)}
+.stat-box strong.gold{color:var(--gold)}
 
-.description{
-  color:var(--muted);
-  line-height:1.6;
-  margin-bottom:22px;
+/* ===== FORMS ===== */
+.forms-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:16px;margin:20px 0;
+}
+.form-card h2{
+  display:flex;align-items:center;gap:9px;font-size:16px;
+  font-weight:700;margin-bottom:6px;
+}
+.form-card h2 i{color:var(--gold);font-size:17px}
+.description{color:var(--muted);font-size:12.5px;line-height:1.6;margin-bottom:16px}
+.field{margin-bottom:14px}
+label{display:block;margin-bottom:6px;font-size:12px;font-weight:600;color:#dedee2}
+input,select{
+  width:100%;padding:12px 13px;background:#0c0d0f;color:var(--text);
+  border:1px solid #35363c;border-radius:9px;outline:none;transition:.18s;
+  font-size:13.5px;
+}
+input::placeholder{color:#63646c}
+input:focus,select:focus{
+  border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,181,72,.13);
+  background:#0e0f12;
+}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+  outline:2px solid var(--gold);outline-offset:2px;
+}
+.form-message{font-size:12px;line-height:1.5;margin-top:10px;min-height:18px}
+.form-message.ok{color:var(--green)}
+.form-message.error{color:var(--red)}
+
+/* ===== BUTTONS ===== */
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),#d9a53a);
+  color:#17130b;font-weight:700;border:none;border-radius:9px;
+  padding:12px 16px;font-size:13.5px;transition:.2s;width:100%;
+}
+.btn-gold:hover{
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  color:#17130b;transform:translateY(-1px);
+  box-shadow:0 8px 22px rgba(232,181,72,.26);
+}
+.btn-gold:active{transform:translateY(0)}
+
+/* ===== LISTS ===== */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:8px;
+}
+.section-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.section-title i{color:var(--gold);font-size:15px}
+.muted-note{color:var(--muted);font-size:11.5px}
+.tx-list{display:flex;flex-direction:column}
+.tx{
+  display:flex;align-items:center;gap:12px;padding:12px 0;
+  border-bottom:1px solid #222327;transition:background .15s;
+}
+.tx:last-child{border-bottom:0}
+.tx:hover{background:rgba(232,181,72,.03);border-radius:9px;
+  padding-left:7px;padding-right:7px}
+.tx-icon{
+  width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;
+  border-radius:50%;background:rgba(232,181,72,.12);color:var(--gold);
   font-size:14px;
 }
-
-.notice{
-  background:#211d14;
-  border:1px solid #554323;
-  color:#e8d5aa;
-  border-radius:9px;
-  padding:13px;
-  font-size:12px;
-  line-height:1.6;
-  margin-bottom:20px;
+.tx-info{flex:1;min-width:0}
+.tx-info strong{display:block;font-size:13.5px;font-weight:600}
+.tx-info small{display:block;margin-top:2px;color:var(--muted);
+  font-size:11px;overflow-wrap:anywhere}
+.tx-amount{font-size:13.5px;font-weight:700;color:var(--green);white-space:nowrap}
+.badge-sub{
+  font-size:10px;font-weight:700;color:var(--gold);
+  background:rgba(232,181,72,.10);border:1px solid rgba(232,181,72,.32);
+  border-radius:999px;padding:4px 9px;white-space:nowrap;
 }
-
-.message{text-align:center}
-
-.check{
-  font-size:48px;
-  color:var(--gold);
-  margin-bottom:16px;
+.status-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:8px;padding-top:14px;border-top:1px solid #222327;
+  font-size:12.5px;color:var(--muted);
 }
+.empty{color:var(--muted);font-size:12.5px;line-height:1.6;padding:14px 0}
 
-.message p{
-  color:var(--muted);
-  line-height:1.7;
-  margin:16px 0 24px;
-  overflow-wrap:anywhere;
-}
-
-.empty{
-  color:var(--muted);
-  padding:20px 0;
-  font-size:14px;
-}
-
+/* ===== FOOTER ===== */
 footer{
-  color:#74747c;
-  text-align:center;
-  font-size:11px;
-  margin:30px 0 5px;
-  line-height:1.7;
+  color:#6f7078;text-align:center;font-size:11px;line-height:1.7;
+  margin:34px 0 4px;
 }
 
-/* RESPONSIVE DESIGN */
-
-@media(max-width:850px){
-  .sidebar{width:185px}
-  main{padding:22px 16px}
-  .card{padding:18px}
-  .actions{gap:8px}
-}
-
-@media(max-width:560px){
-  .layout{
-    display:block;
-    padding-bottom:70px;
-  }
-
-  .sidebar{
-    position:fixed;
-    z-index:10;
-    bottom:0;
-    left:0;
-    right:0;
-    width:100%;
-    height:65px;
-    padding:5px;
-    background:#111214;
-    border-top:1px solid var(--border);
-    border-right:0;
-    display:block;
-  }
-
-  .brand,.logout{display:none}
-
-  .nav{
-    display:flex;
-    justify-content:space-around;
-    gap:2px;
-  }
-
-  .nav button{
-    padding:12px 6px;
-    text-align:center;
-    font-size:11px;
-  }
-
-  main{padding:22px 13px}
-  .topbar{align-items:flex-start}
-  .topbar h1{font-size:18px}
-  .avatar{width:42px;height:42px}
-  .status{font-size:10px;padding:7px}
-
-  .actions{grid-template-columns:1fr}
-  .action{min-height:auto}
-
-  .action-icon{
-    display:inline-block;
-    margin:0 12px 0 0;
-  }
-
-  .action strong{display:inline-block}
-
-  .action small{
-    display:block;
-    margin-top:8px;
-  }
-
-  .card{padding:18px}
-  .transaction{align-items:flex-start}
+/* ===== RESPONSIVE ===== */
+@media(max-width:860px){.grid-2{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .app{padding:16px 12px 32px}
+  .balance-card{padding:18px}
+  .card{padding:16px}
+  .stats-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
-
 <body>
+<div class="app">
 
-<div id="walletPage">
-  <div class="layout">
+  <!-- NAVBAR -->
+  <nav class="wallet-nav">
+    <div class="brand"><i class="bi bi-hexagon-fill"></i>Elon Wallet</div>
+    <div class="nav-actions">
+      <span class="nav-chip"><i class="bi bi-shield-lock"></i> Secured</span>
+      <span class="nav-chip active"><i class="bi bi-check-circle-fill"></i> Account Active</span>
+      <div class="dropdown">
+        <button class="btn btn-sm dropdown-toggle nav-chip" data-bs-toggle="dropdown"
+                aria-expanded="false" style="border-radius:999px;color:#c9b786">
+          <i class="bi bi-person-circle"></i> <span id="navName">Thomas Graziani</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end"
+            style="background:#151619;border:1px solid #26272c">
+          <li><a class="dropdown-item" href="#withdrawal" style="color:#f7f7f8">
+            <i class="bi bi-arrow-up-right me-2"></i>Withdrawal</a></li>
+          <li><a class="dropdown-item" href="#swap" style="color:#f7f7f8">
+            <i class="bi bi-arrow-left-right me-2"></i>Swap</a></li>
+          <li><a class="dropdown-item" href="#sell" style="color:#f7f7f8">
+            <i class="bi bi-currency-dollar me-2"></i>Sell</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-    <aside class="sidebar">
-      <div class="brand"><span>◈</span>Elon Wallet</div>
-
-      <nav class="nav" aria-label="Main navigation">
-        <button class="active" data-view="dashboard">⌂ &nbsp; Dashboard</button>
-        <button data-view="withdrawal">↗ &nbsp; Withdrawal</button>
-        <button data-view="swap">⇄ &nbsp; Swap</button>
-        <button data-view="sell">＄ &nbsp; Sell</button>
-      </nav>
-
-      <button class="logout" id="logout">↪ &nbsp; Sign Out</button>
-    </aside>
-
-    <main>
-      <header class="topbar">
-        <div class="user">
-          <div class="avatar" id="avatar">TG</div>
-          <div>
-            <h1 id="displayName">Thomas Graizini</h1>
-            <div class="subtitle">Elon Wallet</div>
-          </div>
-        </div>
-        <div class="status">● Account</div>
-      </header>
-
-      <section class="view active" id="dashboard">is
-        <div class="card">
-          <div class="balance-label">Available Balance</div>
-          <div class="balance" id="balance">$580,799.00</div>
-          <div class="balance-note">Wallet balance display</div> <br>
-          <div class="amount paid-26-10-2026"> Amount paid_25-11-2026</div>
-          <div class="amount"> $150 </div> <br>
-          <div class="amount paid-26-10-2026"> Amount paid_26-10-2026</div>
-          <div class="amount"> $150 </div> <br>
-          <div class="amount paid-26-10-2026"> Amount paid_10-11-2026</div>
-          <div class="amount"> $300 </div> <br>
-          <div class="account status-26-10-2026"></div>
-          <div class="amount"> Activated🟢</div>
-        </div>
-
-        <div class="actions">
-          <button class="card action" data-go="withdrawal">
-            <div class="action-icon">↗</div>
-            <strong>Withdrawal</strong>
-            <small>Submit withdrawal details</small>
-          </button>
-
-          <button class="card action" data-go="swap">
-            <div class="action-icon">⇄</div>
-            <strong>Swap</strong>
-            <small>Select assets to exchange</small>
-          </button>
-
-          <button class="card action" data-go="sell">
-            <div class="action-icon">＄</div>
-            <strong>Sell</strong>
-            <small>Submit an asset sale request</small>
-          </button>
-        </div>
-
-        <div class="card">
-          <h2 class="section-title">Recent Activity</h2>
-          <div id="activity"></div>
-        </div>
-      </section>
-
-      <section class="view" id="withdrawal">
-        <div class="card form-card">
-          <h2>Withdrawal</h2>
-          <p class="description">
-            Enter the amount and destination for your request.
-          </p>
-
-          <form data-type="Withdrawal">
-            <div class="field">
-              <label for="withdrawAmount">Amount (USD)</label>
-              <input id="withdrawAmount" name="amount"
-                type="number" min="0.01" step="0.01"
-                placeholder="Enter amount" required>
-            </div>
-
-            <div class="field">
-              <label for="withdrawMethod">Withdrawal Method</label>
-              <select id="withdrawMethod" name="method" required>
-                <option value="">Select method</option>
-                <option>Bank Transfer</option>
-                <option>Cryptocurrency Wallet</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="withdrawDestination">Destination Details</label>
-              <input id="withdrawDestination" name="destination"
-                maxlength="200" placeholder="Enter destination details"
-                required>
-            </div>
-
-            <button class="primary" type="submit">
-              Submit Withdrawal Request
-            </button>
-            <button class="secondary" type="button" data-go="dashboard">
-              Cancel
-            </button>
-          </form>
-        </div>
-      </section>
-
-      <section class="view" id="swap">
-        <div class="card form-card">
-          <h2>Swap Assets</h2>
-          <p class="description">
-            Select the assets and amount for your exchange request.
-          </p>
-
-          <form data-type="Swap">
-            <div class="field">
-              <label for="swapFrom">From</label>
-              <select id="swapFrom" name="from" required>
-                <option value="">Select asset</option>
-                <option>BTC</option>
-                <option>ETH</option>
-                <option>USDT</option>
-                <option>USDC</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="swapTo">To</label>
-              <select id="swapTo" name="to" required>
-                <option value="">Select asset</option>
-                <option>BTC</option>
-                <option>ETH</option>
-                <option>USDT</option>
-                <option>USDC</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="swapAmount">Amount</label>
-              <input id="swapAmount" name="amount"
-                type="number" min="0.00000001" step="any"
-                placeholder="Enter amount" required>
-            </div>
-
-            <button class="primary" type="submit">
-              Submit Swap Request
-            </button>
-            <button class="secondary" type="button" data-go="dashboard">
-              Cancel
-            </button>
-          </form>
-        </div>
-        </section>
-            <section class="view" id="sell">
-        <div class="card form-card">
-          <h2>Sell Assets</h2>
-          <p class="description">
-            Enter the asset, amount, and preferred payment method.
-          </p>
-
-          <form data-type="Sell">
-            <div class="field">
-              <label for="sellAsset">Asset</label>
-              <select id="sellAsset" name="asset" required>
-                <option value="">Select asset</option>
-                <option>BTC</option>
-                <option>ETH</option>
-                <option>USDT</option>
-                <option>USDC</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="sellAmount">Amount</label>
-              <input id="sellAmount" name="amount"
-                type="number" min="0.00000001" step="any"
-                placeholder="Enter amount" required>
-            </div>
-
-            <div class="field">
-              <label for="sellPayment">Payment Method</label>
-              <select id="sellPayment" name="payment" required>
-                <option value="">Select method</option>
-                <option>Bank Transfer</option>
-                <option>Cryptocurrency</option>
-              </select>
-            </div>
-
-            <button class="primary" type="submit">
-              Submit Sell Request
-            </button>
-            <button class="secondary" type="button" data-go="dashboard">
-              Cancel
-            </button>
-          </form>
-        </div>
-      </section>
-
-      <section class="view" id="confirmation">
-        <div class="card form-card message">
-          <div class="check">✓</div>
-          <h2 id="confirmationTitle">Request Submitted</h2>
-          <p id="confirmationText"></p>
-
-          <button class="primary" data-go="dashboard">
-            Return to Dashboard
-          </button>
-        </div>
-         <section class="view active" id="transaction">
-        <div class="card">
-          <div class="amount paid-26-10-2026"> Amount paid_26-10-2026</div>
-          <div class="amount"> $150 </div> <br>
-          <div class="amount paid-26-10-2026"> Amount paid_10-11-2026</div>
-          <div class="amount"> $300 </div> <br>
-        </div>
-      </section>
-
-      <footer>
-        © <span id="year"></span> Elon Wallet. All rights reserved.
-      </footer>
-    </main>
+  <!-- COUNTDOWN BANNER -->
+  <div class="cd-banner" role="status" aria-live="polite"
+       aria-label="Withdrawal window countdown">
+    <div class="cd-inner">
+      <span class="cd-label"><span class="pulse-dot"></span>Withdrawal Window</span>
+      <div class="cd-timer" id="countdown">
+        <div class="cd-block"><span class="cd-num" id="cdDays">49</span>
+          <span class="cd-unit">Days</span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-block"><span class="cd-num" id="cdHours">15</span>
+          <span class="cd-unit">Hours</span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-block"><span class="cd-num" id="cdMinutes">00</span>
+          <span class="cd-unit">Min</span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-block"><span class="cd-num" id="cdSeconds">00</span>
+          <span class="cd-unit">Sec</span></div>
+      </div>
+      <span class="cd-msg">until withdrawal eligibility opens</span>
+    </div>
   </div>
+
+  <!-- HEADER / PROFILE -->
+  <header class="d-flex align-items-center justify-content-between
+                 flex-wrap gap-3 mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <div class="avatar" id="avatar">TG</div>
+      <div>
+        <h1 id="displayName" class="m-0" style="font-size:19px;font-weight:700">
+          Thomas Graziani</h1>
+        <div class="subtitle">USD Account · Dashboard</div>
+      </div>
+    </div>
+    <div class="pill">● Activated 🟢</div>
+  </header>
+
+  <main>
+    <!-- BALANCE HERO -->
+    <section class="card balance-card">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <span class="balance-label">Total Deposit Balance</span>
+        <span class="pill">● Activated</span>
+      </div>
+      <div class="balance" id="balance">$750,890.00</div>
+      <div class="balance-note">Wallet balance display · USD</div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-ico"><i class="bi bi-arrow-down-circle"></i></div>
+          <small>Total Money In</small>
+          <strong class="up">+$600.00</strong>
+        </div>
+        <div class="stat-box">
+          <div class="stat-ico"><i class="bi bi-arrow-up-circle"></i></div>
+          <small>Total Withdrawal</small>
+          <strong>$0.00</strong>
+        </div>
+        <div class="stat-box">
+          <div class="stat-ico"><i class="bi bi-wallet2"></i></div>
+          <small>Total Deposit</small>
+          <strong class="gold">$750,890.00</strong>
+        </div>
+        <div class="stat-box">
+          <div class="stat-ico"><i class="bi bi-calendar-event"></i></div>
+          <small>Eligible On</small>
+          <strong id="eligibleDate">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMS -->
+    <div class="forms-grid">
+
+      <!-- WITHDRAWAL -->
+      <section class="card form-card" id="withdrawal">
+        <h2><i class="bi bi-arrow-up-right"></i> Withdrawal</h2>
+        <p class="description">Enter the amount and destination for your withdrawal request.</p>
+        <form data-type="Withdrawal">
+          <div class="field">
+            <label for="withdrawAmount">Amount (USD)</label>
+            <input id="withdrawAmount" name="amount" type="number" min="0.01"
+              step="0.01" placeholder="0.00" required>
+          </div>
+          <div class="field">
+            <label for="withdrawMethod">Withdrawal method</label>
+            <select id="withdrawMethod" name="method" required>
+              <option value="">Select method</option>
+              <option>Bank Transfer</option>
+              <option>Cryptocurrency Wallet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="withdrawDestination">Destination details</label>
+            <input id="withdrawDestination" name="destination" maxlength="200"
+              placeholder="Account number or wallet address" required>
+          </div>
+          <button class="btn-gold" type="submit">
+            <i class="bi bi-send me-1"></i> Submit Withdrawal Request</button>
+          <p class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- SWAP -->
+      <section class="card form-card" id="swap">
+        <h2><i class="bi bi-arrow-left-right"></i> Swap Assets</h2>
+        <p class="description">Select the assets and amount for your exchange request.</p>
+        <form data-type="Swap">
+          <div class="field">
+            <label for="swapFrom">From</label>
+            <select id="swapFrom" name="from" required>
+              <option value="">Select asset</option>
+              <option>BTC</option><option>ETH</option>
+              <option>USDT</option><option>USDC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="swapTo">To</label>
+            <select id="swapTo" name="to" required>
+              <option value="">Select asset</option>
+              <option>BTC</option><option>ETH</option>
+              <option>USDT</option><option>USDC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="swapAmount">Amount</label>
+            <input id="swapAmount" name="amount" type="number" min="0.00000001"
+              step="any" placeholder="0.00" required>
+          </div>
+          <button class="btn-gold" type="submit">
+            <i class="bi bi-arrow-repeat me-1"></i> Submit Swap Request</button>
+          <p class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- SELL -->
+      <section class="card form-card" id="sell">
+        <h2><i class="bi bi-currency-dollar"></i> Sell Assets</h2>
+        <p class="description">Enter the asset, amount, and preferred payment method.</p>
+        <form data-type="Sell">
+          <div class="field">
+            <label for="sellAsset">Asset</label>
+            <select id="sellAsset" name="asset" required>
+              <option value="">Select asset</option>
+              <option>BTC</option><option>ETH</option>
+              <option>USDT</option><option>USDC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sellAmount">Amount</label>
+            <input id="sellAmount" name="amount" type="number" min="0.00000001"
+              step="any" placeholder="0.00" required>
+          </div>
+          <div class="field">
+            <label for="sellPayment">Payment method</label>
+            <select id="sellPayment" name="payment" required>
+              <option value="">Select method</option>
+              <option>Bank Transfer</option>
+              <option>Cryptocurrency</option>
+            </select>
+          </div>
+          <button class="btn-gold" type="submit">
+            <i class="bi bi-cash-coin me-1"></i> Submit Sell Request</button>
+          <p class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- HISTORY & ACTIVITY -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="section-title"><i class="bi bi-clock-history"></i> Payment History</h2>
+          <span class="muted-note">3 payments</span>
+        </div>
+        <div class="tx-list">
+          <div class="tx"><div class="tx-icon"><i class="bi bi-arrow-down"></i></div>
+            <div class="tx-info"><strong>Amount paid</strong>
+              <small>25 Nov 2026</small></div>
+            <div class="tx-amount">+$150.00</div></div>
+          <div class="tx"><div class="tx-icon"><i class="bi bi-arrow-down"></i></div>
+            <div class="tx-info"><strong>Amount paid</strong>
+              <small>26 Oct 2026</small></div>
+            <div class="tx-amount">+$150.00</div></div>
+          <div class="tx"><div class="tx-icon"><i class="bi bi-arrow-down"></i></div>
+            <div class="tx-info"><strong>Amount paid</strong>
+              <small>10 Nov 2026</small></div>
+            <div class="tx-amount">+$300.00</div></div>
+        </div>
+        <div class="status-row">
+          <span>Account status</span>
+          <span class="pill">● Activated 🟢</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="section-title"><i class="bi bi-activity"></i> Recent Activity</h2>
+          <span class="muted-note">This browser</span>
+        </div>
+        <div id="activity" class="tx-list"></div>
+      </div>
+    </div>
+
+    <footer>© <span id="year"></span> Elon Wallet. All rights reserved.</footer>
+  </main>
 </div>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-/* ACCOUNT CONFIGURATION
-   First name = username.
-   Last name = password.
-*/
-
-const WALLET_FULL_NAME = "Thomas Graizini";
-
+/* ===== ACCOUNT CONFIGURATION ===== */
+const WALLET_FULL_NAME = "Thomas Graziani";
 const nameParts = WALLET_FULL_NAME.trim().split(/\s+/);
-const WALLET_USERNAME = nameParts[0] || "";
-const WALLET_PASSWORD =
-  nameParts.length > 1 ? nameParts[nameParts.length - 1] : "";
+const initials = nameParts.map(p => p.charAt(0)).join("").slice(0, 2).toUpperCase();
 
-const normalize = value => value.trim().toLowerCase();
+document.getElementById("displayName").textContent = WALLET_FULL_NAME;
+document.getElementById("navName").textContent = WALLET_FULL_NAME;
+document.getElementById("avatar").textContent = initials;
+document.getElementById("year").textContent = new Date().getFullYear();
 
-const loginPage = document.getElementById("loginPage");
-const walletPage = document.getElementById("walletPage");
-const loginForm = document.getElementById("loginForm");
-const loginError = document.getElementById("loginError");
+/* ===== COUNTDOWN: 49 DAYS 15 HOURS FROM TODAY ===== */
+(function initCountdown() {
+  const STORAGE_CD = "elonWalletWithdrawalDeadline";
 
-document.getElementById("displayName").textContent =
-  WALLET_FULL_NAME;
+  // Compute deadline = now + 49 days + 15 hours (persisted so it stays stable)
+  let deadline = Number(localStorage.getItem(STORAGE_CD) || 0);
+  const now = Date.now();
 
-document.getElementById("avatar").textContent =
-  nameParts.map(part => part.charAt(0)).join("").slice(0,2).toUpperCase();
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-/* LOGIN */
-
-loginForm.addEventListener("submit", event => {
-  event.preventDefault();
-
-  const username =
-    document.getElementById("loginUsername").value;
-
-  const password =
-    document.getElementById("loginPassword").value;
-
-  if (
-    normalize(username) === normalize(WALLET_USERNAME) &&
-    normalize(password) === normalize(WALLET_PASSWORD)
-  ) {
-    loginError.textContent = "";
-    loginForm.reset();
-    loginPage.style.display = "none";
-    walletPage.style.display = "block";
-    showView("dashboard");
-  } else {
-    loginError.textContent = "Invalid username or password.";
+  if (!deadline || deadline <= now) {
+    deadline = now + (49 * 24 * 60 * 60 * 1000) + (15 * 60 * 60 * 1000);
+    try { localStorage.setItem(STORAGE_CD, String(deadline)); } catch {}
   }
-});
 
-/* NAVIGATION */
-
-const views = document.querySelectorAll(".view");
-const navButtons = document.querySelectorAll("[data-view]");
-
-function showView(id) {
-  views.forEach(view => {
-    view.classList.toggle("active", view.id === id);
+  // Show eligible date
+  const eligibleEl = document.getElementById("eligibleDate");
+  const dt = new Date(deadline);
+  eligibleEl.textContent = dt.toLocaleDateString(undefined, {
+    day: "2-digit", month: "short", year: "numeric"
   });
 
-  navButtons.forEach(button => {
-    button.classList.toggle("active", button.dataset.view === id);
-  });
+  const elDays    = document.getElementById("cdDays");
+  const elHours   = document.getElementById("cdHours");
+  const elMinutes = document.getElementById("cdMinutes");
+  const elSeconds = document.getElementById("cdSeconds");
 
-  window.scrollTo({top:0,behavior:"smooth"});
-}
+  function pad(n) { return String(n).padStart(2, "0"); }
 
-navButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    showView(button.dataset.view);
-  });
-});
+  function update() {
+    let diff = deadline - Date.now();
+    if (diff < 0) diff = 0;
 
-document.querySelectorAll("[data-go]").forEach(button => {
-  button.addEventListener("click", () => {
-    showView(button.dataset.go);
-  });
-});
+    const totalSeconds = Math.floor(diff / 1000);
+    const days    = Math.floor(totalSeconds / 86400);
+    const hours   = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
 
-/* REQUEST HISTORY */
+    elDays.textContent    = days;
+    elHours.textContent   = pad(hours);
+    elMinutes.textContent = pad(minutes);
+    elSeconds.textContent = pad(seconds);
 
+    if (diff <= 0) {
+      clearInterval(timer);
+      document.querySelector(".cd-msg").textContent =
+        "withdrawal eligibility is now open";
+    }
+  }
+
+  update();
+  const timer = setInterval(update, 1000);
+})();
+
+/* ===== REQUEST STORAGE ===== */
 const STORAGE_KEY = "elonWalletRequests";
-
 function readRequests() {
   try {
-    const data = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
-    );
-
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
-  }
+  } catch { return []; }
+}
+function saveRequests(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    return true;
+  } catch { return false; }
 }
 
-function renderActivity() {
-  const activity = document.getElementById("activity");
-  const requests = readRequests();
+/* ===== ACTIVITY RENDER ===== */
+const TYPE_ICON = {
+  Withdrawal: "bi-arrow-up-right",
+  Swap:       "bi-arrow-left-right",
+  Sell:       "bi-currency-dollar"
+};
 
-  activity.replaceChildren();
+function renderActivity() {
+  const box = document.getElementById("activity");
+  const requests = readRequests();
+  box.replaceChildren();
 
   if (!requests.length) {
     const empty = document.createElement("p");
     empty.className = "empty";
-    empty.textContent = "No recent activity.";
-    activity.appendChild(empty);
+    empty.textContent =
+      "No recent activity yet. Submitted requests will appear here.";
+    box.appendChild(empty);
     return;
   }
 
-  requests.slice(0,20).forEach(request => {
+  requests.slice(0, 20).forEach(req => {
     const row = document.createElement("div");
-    row.className = "transaction";
+    row.className = "tx";
 
-    const details = document.createElement("div");
-    details.textContent = request.type + " Request";
+    const icon = document.createElement("div");
+    icon.className = "tx-icon";
+    const i = document.createElement("i");
+    i.className = "bi " + (TYPE_ICON[req.type] || "bi-dot");
+    icon.appendChild(i);
 
-    const small = document.createElement("small");
-    small.textContent =
-      request.reference + " · " + request.date;
-
-    details.appendChild(small);
+    const info = document.createElement("div");
+    info.className = "tx-info";
+    const title = document.createElement("strong");
+    title.textContent = req.type + " Request";
+    const meta = document.createElement("small");
+    meta.textContent = req.reference + " · " + req.date;
+    info.append(title, meta);
 
     const badge = document.createElement("span");
-    badge.className = "badge";
+    badge.className = "badge-sub";
     badge.textContent = "Submitted";
 
-    row.append(details,badge);
-    activity.appendChild(row);
+    row.append(icon, info, badge);
+    box.appendChild(row);
   });
 }
 
-/* FORM SUBMISSION */
+/* ===== FORM SUBMISSIONS ===== */
+function setMessage(el, text, state) {
+  el.textContent = text;
+  el.className = "form-message" + (state ? " " + state : "");
+}
 
 document.querySelectorAll("form[data-type]").forEach(form => {
-  form.addEventListener("submit", event => {
-    event.preventDefault();
+  const message = form.querySelector(".form-message");
 
-    if (!form.reportValidity()) return;
+  form.addEventListener("input", () => {
+    if (message.textContent) setMessage(message, "", "");
+  });
 
+  form.addEventListener("submit", e => {
+    e.preventDefault();
     const type = form.dataset.type;
     const fields = [...form.querySelectorAll("input,select")];
-    const values = fields.map(field => field.value.trim());
+    const values = fields.map(f => f.value.trim());
 
-    if (values.some(value => !value)) return;
-
-    if (type === "Swap" && values[0] === values[1]) {
-      alert("Please select two different assets.");
+    if (values.some(v => !v)) {
+      setMessage(message, "Please complete every field.", "error");
+      return;
+    }
+    if (type === "Swap" &&
+        values[0].toLowerCase() === values[1].toLowerCase()) {
+      setMessage(message, "Please choose two different assets.", "error");
       return;
     }
 
     const request = {
       type: type,
-      reference:
-        "REQ-" + Date.now().toString(36).toUpperCase(),
+      reference: "REQ-" + Date.now().toString(36).toUpperCase(),
       date: new Date().toLocaleString()
     };
 
     const requests = readRequests();
     requests.unshift(request);
-
-    let saved = false;
-
-    try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(requests)
-      );
-      saved = true;
-    } catch {
-      saved = false;
-    }
-
-    document.getElementById("confirmationTitle").textContent =
-      type + " Request Submitted";
-
-    document.getElementById("confirmationText").textContent =
-      "Reference: " + request.reference + ". " +
-      (saved
-        ? "Your request has been recorded in this browser."
-        : "Your request could not be saved in browser storage.");
-
+    const saved = saveRequests(requests);
     form.reset();
     renderActivity();
-    showView("confirmation");
+
+    setMessage(
+      message,
+      "✓ " + type + " request submitted. Reference: " + request.reference + "." +
+        (saved ? "" : " (Could not be saved in this browser.)"),
+      "ok"
+    );
   });
 });
 
-/* SIGN OUT */
-
-document.getElementById("logout").addEventListener("click", () => {
-  walletPage.style.display = "none";
-  loginPage.style.display = "flex";
-  loginForm.reset();
-  loginError.textContent = "";
-});
-
-/* INITIALIZE */
-
+/* ===== INITIALIZE ===== */
 renderActivity();
 </script>
-
 </body>
 </html>
